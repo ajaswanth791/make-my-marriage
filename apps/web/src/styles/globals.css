@@ -1,0 +1,42 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  color-scheme: light;
+  --background: #fff9f2;
+  --foreground: #2d1b20;
+  --primary: #6c1e3c;
+  --secondary: #145145;
+  --secondary-foreground: #fff9f2;
+  --accent: #a8792d;
+  --input: #c9b4aa;
+  --ring: #145145;
+}
+
+.dark {
+  color-scheme: dark;
+  --background: #21171d;
+  --foreground: #f9ede2;
+  --primary: #f1bacd;
+  --secondary: #9fd5be;
+  --secondary-foreground: #16362d;
+  --accent: #ddb66e;
+  --input: #8f7480;
+  --ring: #9fd5be;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+}
+
+body {
+  @apply bg-background text-foreground antialiased;
+}

@@ -1,0 +1,49 @@
+services:
+  mongo:
+    image: mongo:8.0
+    command: ['mongod', '--replSet', 'rs0', '--bind_ip_all']
+    ports:
+      - '127.0.0.1:27017:27017'
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      test:
+        [
+          'CMD',
+          'mongosh',
+          '--quiet',
+          '--eval',
+          'quit(db.adminCommand({ping:1}).ok ? 0 : 1)',
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+      start_period: 10s
+  mongo-init:
+    image: mongo:8.0
+    depends_on:
+      mongo:
+        condition: service_healthy
+    entrypoint:
+      [
+        'mongosh',
+        'mongodb://mongo:27017/admin?directConnection=true',
+        '--quiet',
+        '--file',
+        '/scripts/init-replica.js',
+      ]
+    volumes:
+      - ./scripts/init-replica.js:/scripts/init-replica.js:ro
+  mailpit:
+    image: axllent/mailpit:v1.27
+    ports:
+      - '127.0.0.1:1025:1025'
+      - '127.0.0.1:8025:8025'
+    healthcheck:
+      test: ['CMD', '/mailpit', 'readyz']
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+volumes:
+  mongo-data:

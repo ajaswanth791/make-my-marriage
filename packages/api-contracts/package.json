@@ -1,0 +1,16 @@
+{
+  "name": "@mmm/api-contracts",
+  "private": true,
+  "exports": {
+    ".": {
+      "types": "./src/generated.d.ts"
+    }
+  },
+  "scripts": {
+    "generate": "openapi-typescript openapi.json --output src/generated.d.ts",
+    "check": "openapi-typescript openapi.json --output src/generated.d.ts --check"
+  },
+  "devDependencies": {
+    "openapi-typescript": "^7.10.0"
+  }
+}

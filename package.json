@@ -1,0 +1,27 @@
+{
+  "name": "make-my-marriage",
+  "private": true,
+  "packageManager": "pnpm@10.30.3",
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "scripts": {
+    "dev": "pnpm --parallel --filter @mmm/web --filter @mmm/api run dev",
+    "build": "pnpm -r run build",
+    "lint": "pnpm -r run lint",
+    "typecheck": "pnpm -r run typecheck",
+    "test": "pnpm -r run test",
+    "format": "prettier --write --ignore-unknown .",
+    "format:check": "prettier --check --ignore-unknown .",
+    "infra:up": "docker compose up -d --wait mongo mailpit && docker compose run --rm --no-deps mongo-init",
+    "infra:down": "docker compose down",
+    "contracts:generate": "pnpm --filter @mmm/api run openapi && pnpm --filter @mmm/api-contracts run generate",
+    "contracts:check": "pnpm --filter @mmm/api run openapi --check && pnpm --filter @mmm/api-contracts run check",
+    "test:e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.58.0",
+    "prettier": "^3.7.0",
+    "typescript": "~5.9.0"
+  }
+}

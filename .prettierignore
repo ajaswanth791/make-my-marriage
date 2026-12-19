@@ -1,0 +1,11 @@
+docs/
+pnpm-lock.yaml
+packages/api-contracts/openapi.json
+packages/api-contracts/src/generated.d.ts
+.next/
+node_modules/
+dist/
+coverage/
+playwright-report/
+test-results/
+next-env.d.ts
