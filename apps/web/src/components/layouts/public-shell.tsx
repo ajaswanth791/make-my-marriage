@@ -48,9 +48,14 @@ export function PublicShell() {
         </div>
       </header>
       <main className="flex flex-1 items-center justify-center py-20 text-center">
-        <h1 className="border-y border-accent px-4 py-8 font-serif text-4xl font-semibold text-primary sm:px-8 sm:text-6xl">
-          {copy.title}
-        </h1>
+        <div className="flex max-w-3xl flex-col items-center gap-6">
+          <h1 className="border-y border-accent px-4 py-8 font-serif text-4xl font-semibold text-primary sm:px-8 sm:text-6xl">
+            {copy.title}
+          </h1>
+          <p className="max-w-2xl text-base leading-relaxed sm:text-lg">
+            {copy.description}
+          </p>
+        </div>
       </main>
     </div>
   )

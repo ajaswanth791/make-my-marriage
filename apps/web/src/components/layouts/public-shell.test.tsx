@@ -13,8 +13,18 @@ describe('public shell', () => {
     expect(
       screen.getByRole('heading', { name: 'Make My Marriage' }),
     ).toBeVisible()
+    expect(
+      screen.getByText(
+        'Plan your wedding celebrations, coordinate guests, and share memories in one private place.',
+      ),
+    ).toBeVisible()
     fireEvent.click(screen.getByRole('button', { name: 'తెలుగు' }))
-    expect(screen.getByRole('heading', { name: 'నా పెళ్లి' })).toBeVisible()
+    expect(screen.getByRole('heading', { name: 'మేక్ మై మ్యారేజ్' })).toBeVisible()
+    expect(
+      screen.getByText(
+        'వివాహ వేడుకలను ప్లాన్ చేసుకోండి, అతిథులను సమన్వయం చేసుకోండి, మధుర జ్ఞాపకాలను ఒకే ప్రైవేట్ వేదికలో పంచుకోండి.',
+      ),
+    ).toBeVisible()
     expect(document.documentElement).toHaveAttribute('lang', 'te')
     expect(screen.getByRole('button', { name: 'తెలుగు' })).toHaveAttribute(
       'aria-pressed',

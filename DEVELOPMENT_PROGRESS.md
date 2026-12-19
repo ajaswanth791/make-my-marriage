@@ -21,6 +21,13 @@ generated contracts, CI, local workflow and persistent project instructions.
 - English and Telugu are initial scaffold dictionaries. Approve business-screen
   translations and Stitch layouts separately.
 
+## Public shell copy
+
+The English brand remains Make My Marriage. The Telugu language option now uses
+the brand name in Telugu script, `మేక్ మై మ్యారేజ్`, with a short description in
+each language. This is public scaffold copy; business-screen translations remain
+subject to separate approval.
+
 ## Verification
 
 | Check                                    | Local result                                                                                                       |
@@ -35,7 +42,7 @@ generated contracts, CI, local workflow and persistent project instructions.
 | Browser integration                      | Passed 1 Playwright smoke test using local Chrome and real MongoDB through the Next.js rewrite.                    |
 | Default development startup              | Passed. The web shell, API liveness and readiness, proxied readiness and local Swagger JSON all returned HTTP 200. |
 | Secret scan and dependency audit         | Gitleaks found no secrets. The npm audit reported no high or critical findings.                                    |
-| GitHub-hosted CI and Vercel deployments  | Unexecuted. This checkout has no commits and nothing was deployed.                                                 |
+| GitHub-hosted CI and Vercel deployments  | Not checked locally. The scaffold branch was pushed; nothing was deployed.                                         |
 
 The npm audit reported eight moderate findings across Jest's development-only
 `glob` and `minimatch` dependency paths. The reported fixes include versions
