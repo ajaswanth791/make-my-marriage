@@ -9,7 +9,7 @@ export class DatabaseService implements OnApplicationShutdown {
 
   constructor(@Inject(API_CONFIG) private readonly config: ApiConfig) {}
 
-  async ping(): Promise<void> {
+  async getConnection() {
     if (this.opening) {
       await this.opening
     } else if (this.connection.readyState !== 1) {
@@ -29,6 +29,11 @@ export class DatabaseService implements OnApplicationShutdown {
     if (!db || this.connection.readyState !== 1) {
       throw new Error('Database not connected')
     }
+    return { db, connection: this.connection }
+  }
+
+  async ping(): Promise<void> {
+    const { db } = await this.getConnection()
     await db.command({ ping: 1 }, { timeoutMS: 1500 })
   }
 

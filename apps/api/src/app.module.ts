@@ -1,6 +1,7 @@
 import { Global, Module } from '@nestjs/common'
 import { API_CONFIG, loadEnvironment } from './config/environment'
 import { HealthModule } from './modules/health/health.module'
+import { AuthModule } from './modules/auth/auth.module'
 
 @Global()
 @Module({
@@ -9,5 +10,5 @@ import { HealthModule } from './modules/health/health.module'
 })
 class EnvironmentModule {}
 
-@Module({ imports: [EnvironmentModule, HealthModule] })
+@Module({ imports: [EnvironmentModule, HealthModule, AuthModule] })
 export class AppModule {}

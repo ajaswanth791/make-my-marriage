@@ -40,3 +40,31 @@
 body {
   @apply bg-background text-foreground antialiased;
 }
+
+.public-site {
+  --background: #fff;
+  --foreground: #26262b;
+  --primary: #701c3b;
+  --secondary: #064e3b;
+  --input: #d1d1d6;
+  --home-panel: #f3f3f3;
+  --home-muted: #52525e;
+  --home-on-primary: #fff;
+}
+
+.dark .public-site {
+  --background: #141820;
+  --foreground: #f4f4f5;
+  --primary: #f1bacd;
+  --secondary: #9fd5be;
+  --input: #474a54;
+  --home-panel: #1b1f27;
+  --home-muted: #c0c0c9;
+  --home-on-primary: #341724;
+}
+
+@theme inline {
+  --color-home-panel: var(--home-panel);
+  --color-home-muted: var(--home-muted);
+  --color-home-on-primary: var(--home-on-primary);
+}

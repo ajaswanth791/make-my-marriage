@@ -7,17 +7,21 @@
     "start": "node dist/main.js",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "test": "jest --runInBand",
-    "openapi": "node --require ts-node/register src/export-openapi.ts"
+    "test": "NODE_OPTIONS=--experimental-vm-modules jest --runInBand",
+    "openapi": "node --require ts-node/register src/export-openapi.ts",
+    "auth:migrate": "node --require ts-node/register src/manage-manager.ts migrate",
+    "auth:create-manager": "node --require ts-node/register src/manage-manager.ts create"
   },
   "dependencies": {
     "@nestjs/common": "^11.1.0",
     "@nestjs/core": "^11.1.0",
     "@nestjs/platform-express": "^11.1.0",
     "@nestjs/swagger": "^11.2.0",
+    "argon2": "^0.45.3",
     "class-transformer": "^0.5.1",
     "class-validator": "^0.14.0",
     "helmet": "^8.1.0",
+    "jose": "^6.3.1",
     "mongoose": "^9.0.0",
     "pino": "^10.0.0",
     "pino-http": "^11.0.0",

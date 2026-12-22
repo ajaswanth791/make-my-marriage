@@ -1,4 +1,5 @@
 import { existsSync } from 'node:fs'
+import { randomBytes } from 'node:crypto'
 
 export const API_CONFIG = Symbol('API_CONFIG')
 
@@ -8,6 +9,9 @@ export interface ApiConfig {
   mongoUri: string
   logLevel: string
   swaggerEnabled: boolean
+  authOrigins: ReadonlySet<string>
+  authSecureCookies: boolean
+  authSigningKey: Uint8Array
 }
 
 export function loadEnvironment(): ApiConfig {
@@ -41,6 +45,43 @@ export function loadEnvironment(): ApiConfig {
   ) {
     throw new Error('LOG_LEVEL is invalid')
   }
+  const authOrigins = new Set(
+    (
+      env.AUTH_WEB_ORIGINS ??
+      (mode === 'production'
+        ? ''
+        : 'http://127.0.0.1:3000,http://127.0.0.1:3002')
+    )
+      .split(',')
+      .map((value) => {
+        const origin = new URL(value.trim())
+        const validScheme =
+          origin.protocol === 'https:' ||
+          (mode !== 'production' &&
+            origin.protocol === 'http:' &&
+            origin.hostname === '127.0.0.1')
+        if (!validScheme || origin.origin !== value.trim()) {
+          throw new Error('AUTH_WEB_ORIGINS must contain exact browser origins')
+        }
+        return origin.origin
+      }),
+  )
+  const authSecureCookies = [...authOrigins].every((origin) =>
+    origin.startsWith('https://'),
+  )
+  if (
+    !authSecureCookies &&
+    [...authOrigins].some((origin) => origin.startsWith('https://'))
+  ) {
+    throw new Error('Do not mix HTTPS and local HTTP authentication origins')
+  }
+  const signingKey = env.AUTH_SIGNING_KEY
+  if (
+    (mode === 'production' && !signingKey) ||
+    (signingKey && !/^[a-fA-F0-9]{64}$/.test(signingKey))
+  ) {
+    throw new Error('AUTH_SIGNING_KEY must be a 32-byte key encoded as hex')
+  }
   return {
     port,
     host: env.HOST ?? (mode === 'production' ? '0.0.0.0' : '127.0.0.1'),
@@ -48,5 +89,10 @@ export function loadEnvironment(): ApiConfig {
     logLevel,
     swaggerEnabled:
       mode === 'development' && !env.VERCEL && env.SWAGGER_ENABLED !== 'false',
+    authOrigins,
+    authSecureCookies,
+    authSigningKey: signingKey
+      ? Buffer.from(signingKey, 'hex')
+      : randomBytes(32),
   }
 }

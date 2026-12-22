@@ -22,6 +22,7 @@ if (process.env.VERCEL && !process.env.API_ORIGIN) {
 
 const config: NextConfig = {
   poweredByHeader: false,
+  ...(process.env.MMM_E2E === '1' && { distDir: '.next-e2e' }),
   async rewrites() {
     return [
       {

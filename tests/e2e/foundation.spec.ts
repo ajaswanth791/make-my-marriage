@@ -5,7 +5,7 @@ test('the web shell loads and forwards health requests to the API', async ({
 }) => {
   await page.goto('/')
   await expect(
-    page.getByRole('heading', { name: 'Make My Marriage' }),
+    page.getByRole('heading', { level: 1, name: /Celebrate traditions/ }),
   ).toBeVisible()
 
   const response = await page.evaluate(async () => {

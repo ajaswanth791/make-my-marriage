@@ -2,7 +2,8 @@
 
 Make My Marriage is a private, responsive wedding-management platform initially focused
 on Telugu weddings. Read [PRD](docs/PRD.md), [system design](docs/SYSTEM_DESIGN.md),
-[API design](docs/API_DESIGN.md), [database design](docs/DB_DESIGN.md), and
+[API design](docs/API_DESIGN.md), [database design](docs/DB_DESIGN.md),
+[project status](docs/PROJECT_STATUS.md), and
 [development progress](DEVELOPMENT_PROGRESS.md) before implementing a feature. Raise
 significant conflicts or proposed architecture changes with the project owner. Keep
 approved requirements intact until a change is explicitly approved.
@@ -64,6 +65,16 @@ and authorization. Foundation workflows follow after approval, then media, notif
 lifecycle and release verification. Design finance, paid subscriptions and streaming
 separately. Review unresolved decisions before implementing their affected features.
 
+## Project status and handoff
+
+Read [project status](docs/PROJECT_STATUS.md) when starting or resuming work. Update
+it in the same task whenever you change the project, including updates, fixes,
+new features, and approved plan changes. Refresh the current state, next steps and
+open decisions as applicable. Add a dated change log entry that records what was
+created or changed, what was verified, any checks left to run, and what someone
+needs to know to resume. Distinguish completed work from proposals and pending
+approval. Keep credentials, tokens and real wedding data out of the file.
+
 ## Definition of done
 
 Review the approved documents and keep changes within the approved scope. Test normal
@@ -71,5 +82,6 @@ flows and negative permission cases using Jest/Supertest, Vitest/Testing Library
 MSW or Playwright as applicable. Test tenant boundaries with at least two synthetic
 weddings. Run relevant lint, formatting, type, test and build checks. Exercise real
 dependencies for integration changes, check generated contracts and document any
-unexecuted checks. Update [development progress](DEVELOPMENT_PROGRESS.md) after
-each approved development task.
+unexecuted checks. Before finishing, update [project status](docs/PROJECT_STATUS.md)
+and record detailed verification in [development progress](DEVELOPMENT_PROGRESS.md)
+after each approved development task.
